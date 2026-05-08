@@ -1,0 +1,22 @@
+JWT (Json Web Token)
+
+um padrao de mercado que define um token no formato JSON para a troca de informacoes de forma segura e compacta.
+
+
+ONDE USAR JWT
+
+Vamos, por exemplo, em um cenario de autorizacao. Depois que o usuario estiver conectadom e possivel observar cada 
+requisicao e verificar se inclui o JWT e verificando se o usuario tem autorizacao para acessar os recursos da api
+
+==================================================================================================================
+
+AUTENTICACAO
+
+processo de verificar a identidade de um usuario. E como provar que a pessoa e quem ela diz ser
+
+------------------------------------------------------------------------------------------------------------------
+
+AUTORIZACAO
+
+define o que um usuario autenticado pode ou nao fazer dentro do sistema. Depois de identificado, o sistema verifica
+quais permissoes o usuario tem.
