@@ -95,5 +95,32 @@ secret = É a senha secreta usada para validar o token.
 expiresIn = esse ingresso expira depois de um tempo, depois disso, o usuário precisa fazer login de novo.
 subject = Esse token pertence ao usuário de ID X
 
-
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+RECUPERAÇÃO DO TOKEN
+
+Criamos uma função para garantir que o usuário esta autenticado
+
+
+function ensureAuthenticated(request: Request, response: Response, next: NextFunction
+) {
+  const authHeader = request.headers.authorization;
+
+  return next();
+}
+
+authHeader = recupera o token que vem no cabeçalho
+next() = continue
+
+Adicionamos uma condição para termos a certeza de que o token foi informado
+
+if (!authHeader) {
+    throw new AppError("Token não informado", 401);
+}
+
+e para a extração apenas do token, sem a tipagem de token que o método nos retorna adicionaremos um split() para separar os conteudos
+
+const [, token] = authHeader.split(" ");
+
+[, token] = a esquerda da "," nao me interessa, apenas o conteúdo adiante, (o nomeando-o como token)
+split() = transforma em dois "objetos" o resultado da nossa recuperação de token (authHeader) 
