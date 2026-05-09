@@ -122,5 +122,20 @@ e para a extração apenas do token, sem a tipagem de token que o método nos re
 
 const [, token] = authHeader.split(" ");
 
-[, token] = a esquerda da "," nao me interessa, apenas o conteúdo adiante, (o nomeando-o como token)
+[, token] = a esquerda da "," nao me interessa, apenas o conteúdo adiante (token)
 split() = transforma em dois "objetos" o resultado da nossa recuperação de token (authHeader) 
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+VERIFICAÇÃO 
+
+Com a função verify importada diretamente do JWT podemos fazer uma verificação mediante a nossa configuração de autenticação  
+
+const { sub: user_id } = verify(token, authConfig.jwt.secret);
+
+request.user = { id: user_id };
+
+const sub = dono do token (user_id) declarado no nosso controller
+verify = le o token e checa "senha" secreta, validade e confirma que ninguem alterou
+
+Com isso também conseguimos recuperar o usuário (request.user) que esta em atividade e podemos então a partir desse login liberar as rotas que o usuário com esse id esta disponível.
