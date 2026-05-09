@@ -125,7 +125,7 @@ const [, token] = authHeader.split(" ");
 [, token] = a esquerda da "," nao me interessa, apenas o conteúdo adiante (token)
 split() = transforma em dois "objetos" o resultado da nossa recuperação de token (authHeader) 
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+=====================================================================================================================================================================================================================================
 
 VERIFICAÇÃO 
 
@@ -140,7 +140,7 @@ verify = le o token e checa "senha" secreta, validade e confirma que ninguem alt
 
 Com isso também conseguimos recuperar o usuário (request.user) que esta em atividade e podemos então a partir desse login liberar as rotas que o usuário com esse id esta disponível.
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+=====================================================================================================================================================================================================================================
 
 AUTORIZAÇÃO
 
@@ -165,4 +165,43 @@ const token = "sign({ role: fakeUser.role }", secret, {
     subject: String(fakeUser.id),
 });
 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+MIDDLEWARE PARA AUTORIZAÇÃO
+
+Criamos um middleware para o controle de rotas acessadas por tokens de diferentes papeis (roles)
+
+function verifyUserAuthorization(role: string[]) {}
+
+para conseguirmos adicionar mais de um perfil para desejado papel precisamos transformar o role em array, caso eu queira que o admin, vendedor e outros perfis possam navegar pela mesma pagina precisamos utilizar dessa forma 
+
+return (request: Request, response: Response, next: NextFunction) => {
+    if (!request.user || !role.includes(request.user?.role)) {
+      throw new AppError("Unauthorized", 401);
+    }
+    return next();
+};
+
+Colocamos as condições
+!request.user = (nao tiver user) se o usuário nao existir
+|| = ou
+!role.includes(request.user?.role)nao tiver incluso um role(papel) especifico no usuário retorna um erro de nao autorizado!
+
+next() = caso de tudo certo continue
+
+Adiciono essa regra em nossa rota 
+
+productsRoutes.post(
+  "/",
+  verifyUserAuthorization(["admin", "sale"]),
+  ensureAuthenticated,
+  productsController.create
+);
+
+ensureAuthenticated = verifico se ele esta autenticado 
+verifyUserAuthorization = verifico se ele tem permissão para continuar 
+productsController.create = executo
+
+Caso eu necessite aplicar em toda uma rota utilizo essa sintaxe deixando nela apenas as roles que desejo que tenha acesso
+
+productsRoutes.use(verifyUserAuthorization(["admin", "god"]))
