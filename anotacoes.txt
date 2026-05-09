@@ -139,3 +139,30 @@ const sub = dono do token (user_id) declarado no nosso controller
 verify = le o token e checa "senha" secreta, validade e confirma que ninguem alterou
 
 Com isso também conseguimos recuperar o usuário (request.user) que esta em atividade e podemos então a partir desse login liberar as rotas que o usuário com esse id esta disponível.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+AUTORIZAÇÃO
+
+adicionamos um role "papel" para o nosso usuário e adicionamos esse role em nossas verificações
+
+para adicionarmos no nosso arquivo de garantia criamos um type para o arquivo "compreender" 
+
+const { sub: user_id, "role" } = verify(
+    token,
+    authConfig.jwt.secret
+) as TokenPayload;
+
+const fakeUser = {
+    id: "1",
+    username: "Walace",
+    password: "123456",
+    "role: "customer"",
+};
+
+const token = "sign({ role: fakeUser.role }", secret, {
+    expiresIn: authConfig.jwt.expiresIn,
+    subject: String(fakeUser.id),
+});
+
+

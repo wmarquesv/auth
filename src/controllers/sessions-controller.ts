@@ -11,6 +11,7 @@ class SessionsController {
       id: "1",
       username: "Walace",
       password: "123456",
+      role: "customer",
     };
 
     if (username !== fakeUser.username || password !== fakeUser.password) {
@@ -18,7 +19,7 @@ class SessionsController {
     }
 
     const { secret } = authConfig.jwt;
-    const token = sign({}, secret, {
+    const token = sign({ role: fakeUser.role }, secret, {
       expiresIn: authConfig.jwt.expiresIn,
       subject: String(fakeUser.id),
     });
