@@ -11,7 +11,7 @@ Vamos, por exemplo, em um cenario de autorizacao. Depois que o usuário estiver 
 
 AUTENTICACAO
 
-processo de verificar a identidade de um usuario. E como provar que a pessoa e quem ela diz ser
+processo de verificar a identidade de um usuário. E como provar que a pessoa e quem ela diz ser
 
 ------------------------------------------------------------------------------------------------------------------
 
@@ -53,3 +53,47 @@ export const authConfig = {
 
 secret : serve para assinar e verificar a autenticidade do token, garantindo que ele não foi adulterado durante a transmissão, se por algum motivo nao carregar a nossa variavel (AUTH_SECRET) rodar uma default
 expiresIn = em quanto tempo expira = 1 dia
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+CRIAÇÃO DE SESSÃO E AUTENTICAÇÃO
+
+Para criarmos uma sessão, fazemos a logica para recuperar os parametros desejados
+
+const { username, password } = request.body;
+
+Criei um usuário fake para simularmos uma busca na db para fazer uma autenticação
+
+const fakeUser = {
+      id: 1,
+      username: "Walace",
+      password: "123456",
+    };
+
+Criamos uma condição para que seja feita a autenticacao de usuario
+
+if (username !== fakeUser.username || password !== fakeUser.password) {
+      throw new AppError("Usuário e/ou senha incorretos", 401);
+    }
+
+Vamos agora gerar o token de um usuario
+
+Com essa sintaxe recuperamos uma "senha" secreta para assinar o token, para que ninguém a falsifique
+
+const { secret } = authConfig.jwt;
+
+A função sign da biblioteca do JWT tem a execução da criação do token pegando os dados, a "senha" secreta e a configuração 
+
+const token = sign({}, secret,     
+    {
+      expiresIn: authConfig.jwt.expiresIn,
+      subject: String(fakeUser.id),
+    });
+
+{} = Esse objeto vazio "{}" seriam informações extras do usuário.
+secret = É a senha secreta usada para validar o token.
+expiresIn = esse ingresso expira depois de um tempo, depois disso, o usuário precisa fazer login de novo.
+subject = Esse token pertence ao usuário de ID X
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
