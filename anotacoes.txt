@@ -5,10 +5,9 @@ um padrao de mercado que define um token no formato JSON para a troca de informa
 
 ONDE USAR JWT
 
-Vamos, por exemplo, em um cenario de autorizacao. Depois que o usuario estiver conectadom e possivel observar cada 
-requisicao e verificar se inclui o JWT e verificando se o usuario tem autorizacao para acessar os recursos da api
+Vamos, por exemplo, em um cenario de autorizacao. Depois que o usuário estiver conectadom e possível observar cada requisição e verificar se inclui o JWT e verificando se o usuario tem autorizacao para acessar os recursos da api
 
-==================================================================================================================
+=====================================================================================================================================================================================================================================
 
 AUTENTICACAO
 
@@ -20,3 +19,37 @@ AUTORIZACAO
 
 define o que um usuario autenticado pode ou nao fazer dentro do sistema. Depois de identificado, o sistema verifica
 quais permissoes o usuario tem.
+
+=====================================================================================================================================================================================================================================
+
+VARIÁVEIS DE AMBIENTE
+
+Para a criação de um, precisamos ter um arquivo .env dentro dele declaramos o ambiente desejado em maiusculo
+
+USER_NAME="Walace Marques"
+USER_CODE=lak23fas1
+USER_ID=7
+
+Declaramos nesse padrão, sem espaços, caso deseja utilizar espaços utilizamos as "aspas"
+
+Tendo em mente também que, sempre colocar dentro do gitignore para nao expor as variáveis de ambiente
+
+Mas caso seja necessário para a aplicação, podemos criar uma copia do nosso .env porem sem os dados, apenas com o layout utilizado
+
+USER_NAME=
+USER_CODE=
+USER_ID=
+
+=====================================================================================================================================================================================================================================
+
+Instalamos o jwt e os types dele, Apos isso criamos um arquivo para configurar-lo 
+
+export const authConfig = {
+  jwt: {
+    secret: process.env.AUTH_SECRET || "default",
+    expiresIn: "1d",
+  },
+};
+
+secret : serve para assinar e verificar a autenticidade do token, garantindo que ele não foi adulterado durante a transmissão, se por algum motivo nao carregar a nossa variavel (AUTH_SECRET) rodar uma default
+expiresIn = em quanto tempo expira = 1 dia
